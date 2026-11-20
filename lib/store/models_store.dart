@@ -31,6 +31,8 @@ class ModelsStore {
   Future<String?> getOneModelFile(String name) async {
     Directory dir = await getApplicationSupportDirectory();
     Directory modelDir = Directory('${dir.path}/$name');
+
+    print(modelDir);
     
     // Check if the directory exists
     if (!await modelDir.exists()) {

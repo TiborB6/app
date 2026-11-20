@@ -107,7 +107,13 @@ class ModelExecUtils {
       );
 
       // Capture and print stdout
+      runningModel.stdout.transform(utf8.decoder).listen((data) {
+        print("stdout: $data");
+      });
 
+      runningModel.stderr.transform(utf8.decoder).listen((data) {
+        print("stderr: $data");
+      });
 
 
       return runningModel;

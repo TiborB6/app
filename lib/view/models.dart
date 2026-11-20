@@ -1,5 +1,6 @@
 import 'package:fein_app/states/internet_state.dart';
 import 'package:fein_app/states/search_state.dart';
+import 'package:fein_app/view/local_model.dart';
 import 'package:fein_app/view/models/searchbar_huggingface.dart';
 import 'package:fein_app/view/models/search_results.dart';
 import 'package:flutter/material.dart';
@@ -74,11 +75,46 @@ class ModelScreen extends StatelessWidget {
           child: Column(
             children: [
               SizedBox(height: 10),
-              SearchbarHuggingface(
-                onSubmitted: (value) async {
-                  searchProvider.updateSearch(value);
-                },
+                SizedBox(
+                  width: 1000,
+                  child: Row(
+                  
+                  children: [
+                    Expanded(
+                      child: SearchbarHuggingface(
+                        onSubmitted: (value) async {
+                          searchProvider.updateSearch(value);
+                        },
+                      ),
+                    ),
+
+                    SizedBox(
+                      width: 15,
+                    ),
+
+                    TextButton(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => LocalModel()),
+                        );
+                      },
+                      style: TextButton.styleFrom(
+                        side: BorderSide(
+                          width: 1.0,
+                          color: Color(0xFF2c2c2c)
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        padding: EdgeInsets.symmetric(horizontal: 32.0, vertical: 24.0)
+                      ),
+                      child: Text("Add local +", style: TextStyle(color: Colors.white, fontWeight: FontWeight.normal),),
+                    ),
+                  ],
+                ),
               ),
+            
               FutureBuilder(
                 future: context.read<InternetState>().checkInternetStatus(),
                 builder: (context, snapshot) {
